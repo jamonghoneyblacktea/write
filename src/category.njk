@@ -1,0 +1,13 @@
+---
+layout: base.njk
+pagination: { data: pages.categories, size: 1, alias: entry }
+permalink: "{% if entry.lang != 'ko' %}/{{ entry.lang }}{% endif %}/{{ entry.category }}/"
+eleventyComputed:
+  lang: "{{ entry.lang }}"
+  title: "{{ site.t[entry.lang][entry.category] }}"
+---
+{%- set t = site.t[entry.lang] -%}
+{%- set list = collections.posts | where("lang", entry.lang) | where("category", entry.category) -%}
+<h1>{{ t[entry.category] }}</h1>
+<div class="gap"></div>
+{% if list.length %}{% include "postlist.njk" %}{% else %}<p class="muted">{{ t.empty }}</p>{% endif %}

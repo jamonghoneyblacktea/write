@@ -1,18 +1,25 @@
+{%- set t = site.t[lang] -%}
+{%- set root = lang | home -%}
 <!doctype html>
-<html lang="ko">
+<html lang="{{ lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if title %}{{ title }} | {% endif %}{{ site.title }}</title>
-<meta name="description" content="{{ summary or site.description }}">
+<meta name="description" content="{{ summary or t.description }}">
 <style>{% include "style.css" %}</style>
 </head>
 <body>
 <header class="site">
-  <a class="name" href="/">{{ site.title }}</a>
-  <nav><a href="/">글</a><a href="/about/">소개</a></nav>
+  <a class="name" href="{{ root }}">{{ site.title }}</a>
+  <nav>
+    <a href="{{ root }}work/">{{ t.work }}</a><a href="{{ root }}diary/">{{ t.diary }}</a><a href="{{ root }}projects/">{{ t.projects }}</a><a href="{{ root }}about/">{{ t.about }}</a>
+  </nav>
 </header>
 <main>{{ content | safe }}</main>
-<footer class="site">© {{ site.title }}</footer>
+<footer class="site">
+  <span>© {{ site.title }}</span>
+  <span class="langs">{% for l in site.langs %}{% if l == lang %}<span aria-current="true">{{ site.t[l].name }}</span>{% else %}<a href="{{ l | home }}" lang="{{ l }}">{{ site.t[l].name }}</a>{% endif %}{% endfor %}</span>
+</footer>
 </body>
 </html>

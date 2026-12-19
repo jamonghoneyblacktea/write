@@ -1,8 +1,17 @@
 ---
 layout: base.njk
 ---
+{%- set t = site.t[lang] -%}
+{%- set root = lang | home -%}
 <article>
 <h1>{{ title }}</h1>
-<p class="meta"><time datetime="{{ page.date | ymd }}">{{ page.date | ymd }}</time></p>
+<p class="meta">
+  <time datetime="{{ page.date | ymd }}">{{ page.date | ymd }}</time>
+  {% if category %}<a href="{{ root }}{{ category }}/">{{ t[category] }}</a>{% endif %}
+  {% if project %}{% for p in collections.projects %}{% if p.fileSlug == project and p.data.lang == lang %}<a href="{{ p.url }}">{{ p.data.title }}</a>{% endif %}{% endfor %}{% endif %}
+</p>
 {{ content | safe }}
 </article>
+{% set others = [] %}
+{% for p in collections.posts %}{% if p.fileSlug == page.fileSlug and p.data.lang != lang %}{% set others = (others.push(p), others) %}{% endif %}{% endfor %}
+{% if others.length %}<p class="translations">{{ t.otherLangs }}: {% for p in others %}<a href="{{ p.url }}" lang="{{ p.data.lang }}">{{ site.t[p.data.lang].name }}</a>{% endfor %}</p>{% endif %}

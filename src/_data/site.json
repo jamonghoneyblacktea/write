@@ -1,1 +1,10 @@
-{ "title": "임수철", "description": "지금까지 한 일을 정리해 올립니다." }
+{
+  "title": "임수철",
+  "langs": ["ko", "en", "ja"],
+  "categories": ["work", "diary"],
+  "t": {
+    "ko": { "name": "한국어", "description": "일하며 배운 것과 매주의 회고를 적습니다.", "work": "일", "diary": "일기", "projects": "프로젝트", "about": "소개", "empty": "아직 올린 글이 없습니다.", "emptyProjects": "아직 올린 프로젝트가 없습니다.", "related": "이 프로젝트에서 나온 글", "project": "프로젝트", "otherLangs": "다른 언어로 읽기", "aboutBody": "여기에 소개글을 적습니다." },
+    "en": { "name": "English", "description": "Notes on what I learn at work, and a weekly review.", "work": "Work", "diary": "Diary", "projects": "Projects", "about": "About", "empty": "No posts in English yet.", "emptyProjects": "No projects in English yet.", "related": "Posts from this project", "project": "Project", "otherLangs": "Read in another language", "aboutBody": "About text goes here." },
+    "ja": { "name": "日本語", "description": "仕事で学んだことと、毎週の振り返りを書いています。", "work": "仕事", "diary": "日記", "projects": "プロジェクト", "about": "紹介", "empty": "日本語の記事はまだありません。", "emptyProjects": "日本語のプロジェクトはまだありません。", "related": "このプロジェクトから生まれた記事", "project": "プロジェクト", "otherLangs": "他の言語で読む", "aboutBody": "ここに紹介文を書きます。" }
+  }
+}

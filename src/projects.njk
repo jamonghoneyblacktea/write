@@ -1,0 +1,21 @@
+---
+layout: base.njk
+pagination: { data: site.langs, size: 1, alias: lang }
+permalink: "{% if lang != 'ko' %}/{{ lang }}{% endif %}/projects/"
+eleventyComputed:
+  title: "{{ site.t[lang].projects }}"
+---
+{%- set t = site.t[lang] -%}
+{%- set list = collections.projects | where("lang", lang) -%}
+<h1>{{ t.projects }}</h1>
+<div class="gap"></div>
+{% if list.length %}
+<ul class="posts">
+{% for p in list %}
+  <li>
+    <span class="period">{{ p.data.period }}</span>
+    <div><a href="{{ p.url }}">{{ p.data.title }}</a>{% if p.data.summary %}<p>{{ p.data.summary }}</p>{% endif %}</div>
+  </li>
+{% endfor %}
+</ul>
+{% else %}<p class="muted">{{ t.emptyProjects }}</p>{% endif %}

@@ -1,0 +1,11 @@
+---
+layout: base.njk
+---
+{%- set t = site.t[lang] -%}
+<article>
+<h1>{{ title }}</h1>
+<p class="meta">{% if period %}<span>{{ period }}</span>{% endif %}{% if role %}<span>{{ role }}</span>{% endif %}</p>
+{{ content | safe }}
+</article>
+{% set list = collections.posts | where("lang", lang) | where("project", page.fileSlug) %}
+{% if list.length %}<h2>{{ t.related }}</h2>{% include "postlist.njk" %}{% endif %}

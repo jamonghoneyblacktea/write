@@ -40,3 +40,14 @@ footer.site { margin-top: 96px; color: var(--muted); font-size: 14px; }
   h1 { font-size: 25px; }
   ul.posts li { grid-template-columns: 1fr; gap: 2px; }
 }
+.intro { margin-bottom: 8px; }
+.gap { height: 32px; }
+main > h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 48px 0 10px; }
+.meta > * { margin-right: 14px; }
+.period { color: var(--muted); font-size: 15px; padding-top: 2px; }
+.translations { margin-top: 56px; color: var(--muted); font-size: 15px; }
+.translations a { margin-left: 8px; }
+footer.site { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+footer.site .langs > * { margin-left: 14px; }
+footer.site [aria-current] { color: var(--ink); }
+@media (max-width: 480px) { header.site { flex-direction: column; gap: 6px; } header.site nav a { margin: 0 16px 0 0; } }

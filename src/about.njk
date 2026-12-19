@@ -1,0 +1,10 @@
+---
+layout: base.njk
+pagination: { data: site.langs, size: 1, alias: lang }
+permalink: "{% if lang != 'ko' %}/{{ lang }}{% endif %}/about/"
+eleventyComputed:
+  title: "{{ site.t[lang].about }}"
+---
+<h1>{{ site.t[lang].about }}</h1>
+<div class="gap"></div>
+<p>{{ site.t[lang].aboutBody }}</p>
