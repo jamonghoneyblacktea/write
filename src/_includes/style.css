@@ -1,0 +1,42 @@
+@import url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+:root { --ink: #111; --muted: #6b6b6b; --line: #e5e5e5; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto; padding: 48px 20px 96px; max-width: 680px;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-size: 17px; line-height: 1.75; color: var(--ink); background: #fff;
+  word-break: keep-all; overflow-wrap: break-word;
+}
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+header.site { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 64px; }
+header.site a { text-decoration: none; }
+header.site .name { font-weight: 700; }
+header.site nav a { color: var(--muted); margin-left: 16px; }
+header.site nav a:hover { color: var(--ink); }
+h1 { font-size: 30px; line-height: 1.35; letter-spacing: -0.01em; margin: 0 0 8px; }
+h2 { font-size: 22px; line-height: 1.4; margin: 56px 0 12px; }
+h3 { font-size: 18px; margin: 40px 0 8px; }
+p { margin: 0 0 20px; }
+.muted { color: var(--muted); }
+.meta { color: var(--muted); font-size: 15px; margin: 0 0 48px; }
+ul.posts { list-style: none; padding: 0; margin: 0; }
+ul.posts li { display: grid; grid-template-columns: 104px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+ul.posts time { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; padding-top: 2px; }
+ul.posts a { text-decoration: none; font-weight: 600; }
+ul.posts a:hover { text-decoration: underline; }
+ul.posts p { margin: 2px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+article img { max-width: 100%; height: auto; }
+article blockquote { margin: 0 0 20px; padding-left: 16px; border-left: 2px solid var(--ink); color: var(--muted); }
+article pre { overflow-x: auto; padding: 16px; background: #f6f6f6; font-size: 14px; line-height: 1.6; }
+article code { font-size: 0.9em; }
+article table { border-collapse: collapse; width: 100%; font-size: 15px; margin-bottom: 20px; }
+article th, article td { border-bottom: 1px solid var(--line); padding: 8px 8px 8px 0; text-align: left; vertical-align: top; }
+article hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+footer.site { margin-top: 96px; color: var(--muted); font-size: 14px; }
+@media (max-width: 480px) {
+  body { padding-top: 28px; font-size: 16px; }
+  h1 { font-size: 25px; }
+  ul.posts li { grid-template-columns: 1fr; gap: 2px; }
+}
